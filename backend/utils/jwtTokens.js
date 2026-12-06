@@ -1,18 +1,26 @@
 
 export const sendToken = (user, statusCode, res) => {
-    const token = user.getJWTToken();
+  const token = user.getJWTToken();
 
-    // Options for Cookies
-    const options = {
-        expires : new Date(Date.now() + process.env.EXPIRE_COOKIE * 24 * 60 * 60 * 1000),
-        httpOnly: true
-    }
+  const isProduction = process.env.NODE_ENV === "production";
 
-    res.status(statusCode)
+  const options = {
+    expires: new Date(
+      Date.now() +
+        Number(process.env.EXPIRE_COOKIE) * 24 * 60 * 60 * 1000
+    ),
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/",
+  };
+
+  res
+    .status(statusCode)
     .cookie("token", token, options)
     .json({
-        success: true,
-        user,
-        token
-    })
-}
+      success: true,
+      user,
+      token,
+    });
+};
