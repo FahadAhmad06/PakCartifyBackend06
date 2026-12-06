@@ -1,32 +1,47 @@
-import app from "./app.js";
+
 import dotenv from "dotenv";
-import { connectMongoDB } from "./config/db.js";
+import path from "path";
+import { fileURLToPath } from "url";
 import { v2 as cloudinary } from "cloudinary";
 import http from "http";
 import { Server } from "socket.io";
 
-dotenv.config({ path: "./backend/config/config.env" });
+// Resolve backend directory
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-connectMongoDB();
+// Load environment variables before importing app.js
+dotenv.config({
+  path: path.join(__dirname, "config", "config.env"),
+});
 
-// ! Cloudinary
+// Import app and database after loading environment variables
+const [{ default: app }, { connectMongoDB }] = await Promise.all([
+  import("./app.js"),
+  import("./config/db.js"),
+]);
+
+// Handle uncaught exceptions
+process.on("uncaughtException", (err) => {
+  console.error("Uncaught Exception:", err.message);
+  console.log("Server is shutting down due to uncaught exception");
+  process.exit(1);
+});
+
+// Cloudinary configuration
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_NAME,
   api_key: process.env.API_KEY,
   api_secret: process.env.API_SECRET,
 });
 
-//  Handle Uncaught exception Error
-process.on("uncaughtException", (err) => {
-  console.log(`Error : ${err.message}`);
-  console.log(`Server is Shutting Down, Due to uncaught exception`);
+// Connect MongoDB
+connectMongoDB();
 
-  process.exit(1);
-});
-
-// ! http server + socket.io setup
+// HTTP server
 const server = http.createServer(app);
 
+// Socket.IO setup
 const io = new Server(server, {
   cors: {
     origin: process.env.FRONTEND_URL || "http://localhost:5173",
@@ -37,6 +52,7 @@ const io = new Server(server, {
 const onlineUsers = new Map();
 let adminSocketId = null;
 
+// Socket connections
 io.on("connection", (socket) => {
   console.log("New socket connected:", socket.id);
 
@@ -49,20 +65,25 @@ io.on("connection", (socket) => {
   });
 
   socket.on("markAsRead", ({ conversationId, readerRole, receiverId }) => {
-    const targetSocketId = readerRole === "admin"
+    const targetSocketId =
+      readerRole === "admin"
         ? onlineUsers.get(receiverId)
         : adminSocketId;
 
     if (targetSocketId) {
-        io.to(targetSocketId).emit("messagesSeen", { conversationId });
+      io.to(targetSocketId).emit("messagesSeen", {
+        conversationId,
+      });
     }
-});
+  });
 
   socket.on(
     "sendMessage",
     ({ conversationId, senderId, senderRole, message, receiverId }) => {
       const targetSocketId =
-        senderRole === "admin" ? onlineUsers.get(receiverId) : adminSocketId;
+        senderRole === "admin"
+          ? onlineUsers.get(receiverId)
+          : adminSocketId;
 
       const payload = {
         conversationId,
@@ -77,26 +98,36 @@ io.on("connection", (socket) => {
       }
 
       socket.emit("receiveMessage", payload);
-    },
+    }
   );
 
   socket.on("disconnect", () => {
-    for (const [userId, sId] of onlineUsers.entries()) {
-      if (sId === socket.id) onlineUsers.delete(userId);
+    for (const [userId, socketId] of onlineUsers.entries()) {
+      if (socketId === socket.id) {
+        onlineUsers.delete(userId);
+      }
     }
-    if (adminSocketId === socket.id) adminSocketId = null;
+
+    if (adminSocketId === socket.id) {
+      adminSocketId = null;
+    }
+
     console.log("Socket disconnected:", socket.id);
   });
 });
 
-const port = process.env.PORT || 4000;
-server.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+// Azure provides PORT automatically
+const port = Number(process.env.PORT) || 4000;
+
+// Start server
+server.listen(port, "0.0.0.0", () => {
+  console.log(`PakCartify server is running on port ${port}`);
 });
 
+// Handle unhandled promise rejections
 process.on("unhandledRejection", (err) => {
-  console.log(`Error : ${err.message}`);
-  console.log(`Server is Shutting Down, Due to unhandled promise rejection`);
+  console.error("Unhandled Promise Rejection:", err);
+
   server.close(() => {
     process.exit(1);
   });
