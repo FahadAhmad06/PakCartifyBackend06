@@ -40,7 +40,7 @@ export const otpEmailTemplate = (name, otp) => {
 
             <tr>
               <td align="center" style="padding: 8px 32px 28px;">
-                <p style="margin:0; font-size:13px; color:#EF4444; font-weight:bold;">This OTP expires in 1 minute.</p>
+                <p style="margin:0; font-size:13px; color:#EF4444; font-weight:bold;">This OTP expires in 5 minutes.</p>
                 <p style="margin:10px 0 0; font-size:12px; color:#9CA3AF;">If it expires, click Resend OTP on the verification page.</p>
               </td>
             </tr>

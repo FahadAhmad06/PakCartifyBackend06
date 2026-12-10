@@ -64,7 +64,7 @@ export const registerUser = handleAsyncError(async (req, res, next) => {
 
   res.status(200).json({
     success: true,
-    message: `OTP sent to ${email}. Valid for 1 minute.`,
+    message: `OTP sent to ${email}. Valid for 5 minutes.`,
     email,
   });
 });
@@ -158,7 +158,7 @@ export const resendRegistrationOtp = handleAsyncError(async (req, res, next) => 
 
   const otp = generateOtp();
   pending.otp = hashOtp(otp);
-  pending.otpExpire = Date.now() + 60 * 1000;
+  pending.otpExpire = Date.now() + 5 * 60 * 1000;
   pending.otpSentAt = Date.now();
   await pending.save();
 
@@ -177,7 +177,7 @@ export const resendRegistrationOtp = handleAsyncError(async (req, res, next) => 
 
   res.status(200).json({
     success: true,
-    message: `New OTP sent to ${email}. Valid for 1 minute.`,
+    message: `New OTP sent to ${email}. Valid for 5 minutes.`,
     email,
   });
 });
