@@ -43,7 +43,7 @@ export const registerUser = handleAsyncError(async (req, res, next) => {
       password,
       avatar: avatar || "",
       otp: hashOtp(otp),
-      otpExpire: Date.now() + 60 * 1000,
+      otpExpire: Date.now() + 5 * 60 * 1000,
       otpSentAt: Date.now(),
     },
     { upsert: true, new: true, runValidators: true },

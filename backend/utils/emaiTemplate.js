@@ -199,7 +199,7 @@ export const orderConfirmationEmailTemplate = ({
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="background-color:#0F6E56; border-radius:8px;">
-                      <a href="http://localhost:5173/order/user" style="display:inline-block; padding:13px 34px; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none;">Track your order</a>
+                      <a href="https://pak-cartify-frontend06.vercel.app/order/user" style="display:inline-block; padding:13px 34px; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none;">Track your order</a>
                     </td>
                   </tr>
                 </table>
@@ -243,7 +243,7 @@ export const orderDeliveredEmailTemplate = ({
       <tr>
         <td style="padding:14px 0; border-bottom:1px solid #E3EFE9;">
           <p style="margin:0 0 8px; font-size:14px; font-weight:bold; color:#14161F;">${item.name}</p>
-          <a href="http://localhost:5173/product/${item.product}" style="display:inline-block; padding:10px 18px; font-size:13px; font-weight:bold; color:#ffffff; background-color:#0F6E56; border-radius:8px; text-decoration:none;">Leave a review</a>
+          <a href="https://pak-cartify-frontend06.vercel.app/product/${item.product}" style="display:inline-block; padding:10px 18px; font-size:13px; font-weight:bold; color:#ffffff; background-color:#0F6E56; border-radius:8px; text-decoration:none;">Leave a review</a>
         </td>
       </tr>`,
     )
@@ -303,7 +303,7 @@ export const orderDeliveredEmailTemplate = ({
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="background-color:#0F6E56; border-radius:8px;">
-                      <a href="http://localhost:5173/order/user" style="display:inline-block; padding:13px 34px; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none;">View order history</a>
+                      <a href="https://pak-cartify-frontend06.vercel.app/order/user" style="display:inline-block; padding:13px 34px; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none;">View order history</a>
                     </td>
                   </tr>
                 </table>
@@ -395,7 +395,7 @@ export const welcomeEmailTemplate = (name, toEmail, joinedDate) => {
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="background-color:#0F6E56; border-radius:8px;">
-                      <a href="http://localhost:5173/" style="display:inline-block; padding:13px 34px; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none;">Start shopping now</a>
+                      <a href="https://pak-cartify-frontend06.vercel.app/" style="display:inline-block; padding:13px 34px; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none;">Start shopping now</a>
                     </td>
                   </tr>
                 </table>
